@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top Shelf Specialty Grill | Premium Mobile Catering</title>
+  <meta name="description" content="Top Shelf Specialty Grill — Premium mobile catering for events. We bring the fire-grilled experience to you." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS VARIABLES & RESET (UNCHANGED)
+    ============================================================ */
+    :root {
+      --black:       #080808;
+      --char-deep:   #111111;
+      --char-mid:    #1a1a1a;
+      --char-light:  #242424;
+      --ember:       #ff6b1a;
+      --ember-hot:   #ff8c00;
+      --ember-glow:  #ffb347;
+      --ember-dim:   #c94800;
+      --steel:       #8b8b8b;
+      --smoke:       #3a3a3a;
+      --white:       #f5f0ea;
+      --white-soft:  #c8bfb0;
+      --gold:        #d4a853;
+      --gold-light:  #f0c060;
+      --glass-bg:    rgba(255,255,255,0.04);
+      --glass-border:rgba(255,255,255,0.08);
+      --nav-h:       72px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { display: block; width: 100%; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--char-deep); }
+    ::-webkit-scrollbar-thumb { background: var(--ember-dim); border-radius: 3px; }
+
+    /* ============================================================
+       TYPOGRAPHY
+    ============================================================ */
+    .h-display {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      line-height: 0.92;
+    }
+    .h-section {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .label-tag {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ember);
+    }
+
+    /* ============================================================
+       UTILITY CLASSES
+    ============================================================ */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section-pad {
+      padding: 100px 0;
+    }
+    .text-ember { color: var(--ember); }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      background: rgba(8,8,8,0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .nav-logo-main {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+    }
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--white-soft);
+    }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #hero {
+      position: relative;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1920&auto=format&fit=crop') center/cover;
+    }
+    .hero-content { text-align: center; width: 100%; }
+    .hero-title { font-size: clamp(3rem, 10vw, 7rem); color: var(--white); margin-bottom: 10px; }
+
+    /* ============================================================
+       ABOUT SECTION (Story from Image)
+    ============================================================ */
+    #about { background: var(--char-deep); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-heading { font-size: clamp(2.2rem, 5vw, 3.8rem); margin-bottom: 24px; }
+    .about-body { color: var(--white-soft); margin-bottom: 20px; }
+
+    /* ============================================================
+       MENU SECTION (Text from Image)
+    ============================================================ */
+    #menu { background: var(--black); }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .menu-card {
+      background: var(--char-mid);
+      border: 1px solid var(--glass-border);
+      padding: 30px;
+      border-radius: 4px;
+    }
+    .menu-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.5rem; color: var(--ember); margin-bottom: 10px; }
+
+    /* ============================================================
+       Q&A SECTION (The Specialization Photo)
+    ============================================================ */
+    #qa { background: var(--char-deep); }
+    .qa-container { max-width: 800px; margin: 0 auto; }
+    .qa-item { margin-bottom: 40px; border-bottom: 1px solid var(--glass-border); padding-bottom: 30px; }
+    .qa-question { font-family: 'Barlow Condensed', sans-serif; font-size: 1.8rem; color: var(--ember); margin-bottom: 15px; }
+    .qa-answer { color: var(--white-soft); font-size: 1.1rem; }
+    .qa-list { margin-top: 15px; list-style: disc; padding-left: 20px; }
+    .qa-list li { margin-bottom: 8px; }
+
+    footer { padding: 40px 0; text-align: center; border-top: 1px solid var(--glass-border); color: var(--steel); font-size: 0.8rem; }
+    
+    @media (max-width: 1024px) { .about-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <nav id="nav">
+    <div class="container nav-inner">
+      <div class="nav-logo-main">TOP SHELF <span class="text-ember">SPECIALTY GRILL</span></div>
+      <div class="nav-links">
+        <a href="#about">Our Story</a>
+        <a href="#qa">Services</a>
+        <a href="#menu">Menu</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="hero">
+    <div class="container hero-content">
+      <div class="label-tag">Tailored for your needs</div>
+      <h1 class="h-display hero-title">FIRE UP <span class="text-ember">THE FLAVOR</span></h1>
+    </div>
+  </header>
+
+  <section id="about" class="section-pad">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <span class="label-tag">Lifelong Dedication</span>
+          <h2 class="h-section about-heading">OUR <span class="text-ember">STORY</span></h2>
+          <p class="about-body">Top Shelf Specialty Grill is proudly owned and operated by Ed Lenart and Tom McKenna — two lifelong Woodbridge residents who’ve spent their careers serving the community, both with over 30 years of dedication to the Township of Woodbridge.</p>
+          <p class="about-body"><strong>Ed</strong> owned and operated D’Aprille Catering for over three decades. He’s known for his deep roots in barbecue, catering, and making food that brings smiles.</p>
+          <p class="about-body"><strong>Tom</strong> has been making specialty sausage and cured smoked goods for most of his life. He is the owner of Mac’s Links and Rings.</p>
+          <p class="about-body">Top Shelf’s trailer has been custom built to accommodate a wide menu for small or large gatherings.</p>
+        </div>
+        <div class="about-visual">
+          <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?q=80&w=800&auto=format&fit=crop" alt="Grill" style="border-radius: 8px; border: 1px solid var(--glass-border);">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="qa" class="section-pad">
+    <div class="container qa-container">
+      <div class="qa-item">
+        <h3 class="qa-question">What primary services do you offer?</h3>
+        <p class="qa-answer">We cater to a wide range of events, including street fairs, private parties, corporate events, festivals, tailgates, and more.</p>
+      </div>
+
+      <div class="qa-item">
+        <h3 class="qa-question">What do you specialize in?</h3>
+        <div class="qa-answer">
+          Here’s what we’re known for:
+          <ul class="qa-list">
+            <li>Our signature grilled sausages are made with care and full of flavor!</li>
+            <li>Cookout favorites like burgers, dogs, brisket, cheesesteaks, and tender fall off the bone pulled pork!</li>
+            <li>Tasty sides like crispy fries and more to round out your plate!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <h3 class="qa-question">What are the rates of your services?</h3>
+        <p class="qa-answer">Since prices vary, you can contact us about our rates at <span class="text-ember">topshelfspecialtygrill.com</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="section-pad">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 50px;">
+        <span class="label-tag">From classic cookout favorites to custom crowd-pleasers</span>
+        <h2 class="h-section about-heading">WHETHER YOU'RE <span class="text-ember">CRAVING</span></h2>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-card"><h3>Burgers 🍔</h3></div>
+        <div class="menu-card"><h3>Hotdogs 🌭</h3></div>
+        <div class="menu-card"><h3>Brisket 🥩🔥</h3></div>
+        <div class="menu-card"><h3>Chicken 🍗</h3></div>
+        <div class="menu-card"><h3>Sausage & Peppers 🌶️🌭</h3></div>
+        <div class="menu-card"><h3>Cheesesteaks 🧀🥖</h3></div>
+        <div class="menu-card"><h3>Fries / Onion Rings 🍟</h3></div>
+        <div class="menu-card"><h3>Tender Pulled Pork 🐖</h3></div>
+        <div class="menu-card"><h3>Anything You Want 🎉</h3></div>
+      </div>
+
+      <div style="text-align: center; margin-top: 60px;">
+        <p style="font-size: 1.2rem; color: var(--white-soft);">No matter the size or style of your event, we’ll fire up the grill and bring the flavor just the way you like it.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 TOP SHELF SPECIALTY GRILL | WOODBRIDGE, NJ</p>
+    </div>
+  </footer>
+
+</body>
+</html>
